@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Coffee Rating App</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Coffee Rating Application</h1>
+
+<div class="container">
+
+{% for coffee in coffees %}
+
+<div class="card">
+
+<h2>{{ coffee.name }}</h2>
+
+<p>Votes : {{ coffee.votes }}</p>
+
+<a href="/vote/{{ coffee.id }}">
+<button>Vote</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
